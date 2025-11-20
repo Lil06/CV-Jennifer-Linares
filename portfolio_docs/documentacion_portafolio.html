@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentación Técnica — Portafolio (Jennifer Lorena Linares Castro)</title>
+  <style>
+    :root{--bg:#111827;--card:#0f172a;--text:#e5e7eb;--muted:#9ca3af;--accent:#a78bfa;--border:#1f2937;}
+    body{margin:0;font-family:Inter,Segoe UI,system-ui,-apple-system,Roboto,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;}
+    .container{width:min(900px,92%);margin:2rem auto;}
+    h1,h2,h3{color:#fff;margin:.2rem 0 .6rem}
+    h1{font-size:1.8rem} h2{font-size:1.3rem} h3{font-size:1.05rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+    code, pre{background:#0b1220;color:#cbd5e1;border:1px solid #0b1a2f;border-radius:8px;padding:.2rem .35rem}
+    pre{padding:1rem;overflow:auto}
+    a{color:var(--accent);text-decoration:none}
+    .grid{display:grid;grid-template-columns:1fr;gap:1rem}
+    .meta{color:var(--muted);font-size:.95rem}
+    .list{margin:.4rem 0 0 1.2rem}
+    .badge{display:inline-block;background:#1f2033;color:#dfe0ff;border:1px solid #2b2f4a;padding:.12rem .4rem;border-radius:6px;font-size:.8rem;margin-right:.25rem}
+    .print{margin-top:1rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Documentación Técnica — Portafolio</h1>
+    <p class="meta">Autores: <strong>Jennifer Lorena Linares Castro y Juan Pablo Diaz Rodriguez</strong> · Bogotá, Colombia</p>
+
+    <section class="card">
+      <h2>1. Resumen del proyecto</h2>
+      <p>Portafolio personal desarrollado con <strong>HTML5 semántico</strong>, <strong>CSS (variables + layout responsive)</strong> y <strong>JavaScript</strong>. Incluye <em>modo oscuro</em> con persistencia en <code>localStorage</code>, navegación interna por secciones, componentes reutilizables (cards, badges, timeline) y accesibilidad básica (contraste, alt en imágenes, jerarquía de encabezados).</p>
+    </section>
+
+    <section class="card">
+      <h2>2. Estructura de archivos</h2>
+      <ul class="list">
+        <li><span class="badge">index.html</span> Estructura del sitio y contenido.</li>
+        <li><span class="badge">styles.css</span> Variables, tema claro/oscuro, layout y componentes.</li>
+        <li><span class="badge">script.js</span> Lógica de año dinámico y <em>theme toggle</em>.</li>
+        <li><span class="badge">assets/foto.jpg</span> Foto de perfil (el usuario la reemplaza).</li>
+        <li><span class="badge">assets/photo-placeholder.svg</span> Placeholder si no hay foto.</li>
+        <li><span class="badge">index_comentado.html</span>, <span class="badge">styles_comentado.css</span>, <span class="badge">script_comentado.js</span> Versiones con comentarios embebidos.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. HTML (index.html)</h2>
+      <p>El documento usa un header <em>sticky</em> con navegación y secciones principales: <code>hero</code>, <code>about</code>, <code>skills</code>, <code>experience</code>, <code>education</code>, <code>projects</code>, <code>contact</code> y <code>footer</code>. La foto de perfil se ubica en <code>.hero-photo &gt; img</code> y puede reemplazarse en <code>assets/foto.jpg</code>.</p>
+      <pre><code>&lt;header class="site-header"&gt;…&lt;/header&gt;
+&lt;section class="hero"&gt;
+  &lt;div class="hero-text"&gt;…&lt;/div&gt;
+  &lt;div class="hero-photo"&gt;
+    &lt;img src="assets/foto.jpg" alt="Foto…" /&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+      <p>El atributo <code>data-theme</code> en <code>&lt;html&gt;</code> controla el tema y lo manipula <code>script.js</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>4. CSS (styles.css)</h2>
+      <p>Se definen variables a nivel de <code>:root</code> para el tema claro y se sobreescriben en <code>:root[data-theme="dark"]</code>. Se emplean grids y flex para un layout responsive:</p>
+      <pre><code>:root{ --bg:#fff; --text:#0f0f14; --accent:#7c3aed; … }
+:root[data-theme="dark"]{ --bg:#0f1115; --text:#e9e9ef; … }</code></pre>
+      <p>Componentes: <code>.card</code>, <code>.project-card</code>, <code>.timeline</code>, <code>.skills</code>, etc. Se cuida el contraste y se evita fijar tamaños rígidos para mantener la adaptabilidad.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. JavaScript (script.js)</h2>
+      <p>El script actualiza el año del footer y alterna el tema entre claro/oscuro guardando la preferencia:</p>
+      <pre><code>document.getElementById('year').textContent = new Date().getFullYear();
+const btn = document.getElementById('themeToggle');
+btn.addEventListener('click', () =&gt; {
+  const current = document.documentElement.dataset.theme || 'dark';
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('theme', next);
+});</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>6. Accesibilidad y buenas prácticas</h2>
+      <ul class="list">
+        <li>Texto alternativo en imágenes y contraste adecuado.</li>
+        <li>Jerarquía de encabezados clara y navegación por anclas.</li>
+        <li>Semántica HTML5 para mejorar SEO y SR (screen readers).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>7. Cómo personalizar</h2>
+      <ul class="list">
+        <li>Reemplaza <code>assets/foto.jpg</code> por tu foto (mismo nombre) o cambia el <code>src</code> del &lt;img&gt;.</li>
+        <li>Edita colores en <code>styles.css</code> (variables en <code>:root</code>).</li>
+        <li>Añade proyectos en la sección <strong>Proyectos</strong> con más tarjetas.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>8. Referencias</h2>
+      <ul class="list">
+        <li>W3C. (2024). <em>HTML Living Standard</em>. https://html.spec.whatwg.org/</li>
+        <li>MDN Web Docs. (2024). <em>CSS: Cascading Style Sheets</em>. https://developer.mozilla.org/</li>
+        <li>MDN Web Docs. (2024). <em>Using CSS custom properties (variables)</em>.</li>
+        <li>WAI. (2024). <em>Web Content Accessibility Guidelines (WCAG)</em>. https://www.w3.org/WAI/</li>
+      </ul>
+      <p class="print">Sugerencia: Imprime/guarda esta página como PDF desde el navegador para subirla a la plataforma.</p>
+    </section>
+  </main>
+</body>
+</html>

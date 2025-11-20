@@ -1,0 +1,249 @@
+<!--
+DOCUMENTACIÓN (index_comentado.html)
+- Incluye: header sticky con navegación, secciones (hero, about, skills, experience, education, projects, contact) y footer.
+- Accesibilidad: enlaces descriptivos, atributos alt en imágenes, uso de headings jerárquicos.
+- Modo oscuro: el atributo data-theme se setea desde script.js y se lee en styles.css.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jennifer Lorena Linares Castro · Portafolio</title>
+  <meta name="color-scheme" content="dark light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Theme bootstrapping before paint
+    (function() {
+      try {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'dark'); // default dark
+        document.documentElement.dataset.theme = theme;
+      } catch(e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a id="top"></a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="branding">
+        <div class="dot"></div>
+        <h1 class="brand">Jennifer Lorena Linares Castro</h1>
+        <p class="subtitle">Desarrolladora Front-End · Ingeniera de Software en formación</p>
+      </div>
+      <nav class="nav">
+        <a href="#about">Sobre mí</a>
+        <a href="#skills">Habilidades</a>
+        <a href="#experience">Experiencia</a>
+        <a href="#education">Educación</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#contact">Contacto</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2>Creo interfaces claras, accesibles y con intención.</h2>
+          <p>
+            Me entusiasma transformar ideas en experiencias web usables. Disfruto del detalle—desde la
+            semántica del HTML hasta micro-interacciones en JavaScript—y del trabajo ordenado con control
+            de versiones. Busco un entorno donde pueda aportar en Front-End y seguir creciendo en Ingeniería de Software.
+          </p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#projects">Ver proyectos</a>
+            <a class="btn ghost" href="#contact">Escríbeme</a>
+          </div>
+          <ul class="quick-facts">
+            <li>📍 Bogotá, Colombia</li>
+            <li>🗣️ Español (nativo) · Inglés (intermedio-alto)</li>
+            <li>🧰 HTML · CSS/SCSS · JavaScript · Git · Accesibilidad · Responsive</li>
+          </ul>
+        </div>
+        <div class="hero-photo">
+          <!-- Reemplaza 'assets/foto.jpg' con tu foto (mismo nombre o ajusta el src) -->
+          <img src="assets/foto.jpg" alt="Foto de Jennifer Lorena Linares Castro" onerror="this.src='assets/photo-placeholder.svg';this.alt='Foto pendiente';">
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container grid-2">
+        <div>
+          <h3>Sobre mí</h3>
+          <p>
+            Soy una desarrolladora Front-End en formación con foco en construir productos simples de usar y
+            bonitos de ver. Me gustan los sistemas de diseño consistentes, el código limpio y las interfaces
+            que se sienten <em>suaves</em>. He trabajado en prototipos académicos que incluyen tableros Kanban
+            con drag &amp; drop, reportes con gráficos, filtrado/búsqueda y persistencia en <code>localStorage</code>.
+          </p>
+          <p>
+            Cuando abordo un proyecto, inicio por entender el flujo de usuario, organizo el trabajo en tareas
+            pequeñas y versiono cada avance. Me interesa profesionalizarme en buenas prácticas de accesibilidad,
+            pruebas y performance en Front-End.
+          </p>
+        </div>
+        <div class="card highlight">
+          <h4 class="kpi">+2 proyectos</h4>
+          <p class="muted">
+            prototipos funcionales front-end con HTML/CSS/JS, persistencia local y métricas.
+          </p>
+          <h4 class="kpi">Git &amp; repos</h4>
+          <p class="muted">flujo de trabajo con ramas, commits claros y despliegue estático.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section alt">
+      <div class="container">
+        <h3>Habilidades</h3>
+        <div class="skills">
+          <div class="skill">
+            <h4>HTML5 semántico</h4>
+            <p>Accesibilidad básica (etiquetas, roles, contraste), SEO on-page.</p>
+          </div>
+          <div class="skill">
+            <h4>CSS3 / SCSS</h4>
+            <p>Responsive design, grid/flexbox, variables, componentes y estilos mantenibles.</p>
+          </div>
+          <div class="skill">
+            <h4>JavaScript (ES6+)</h4>
+            <p>DOM, eventos, drag &amp; drop, <code>localStorage</code>, fetch básico.</p>
+          </div>
+          <div class="skill">
+            <h4>Versionamiento</h4>
+            <p>Git &amp; GitHub/Bitbucket: ramas, PRs, manejo de repos y README.</p>
+          </div>
+          <div class="skill">
+            <h4>UI &amp; prototipado</h4>
+            <p>Componentes, consistencia visual, nociones de Figma y sistemas de diseño.</p>
+          </div>
+          <div class="skill">
+            <h4>Buenas prácticas</h4>
+            <p>Estructura de proyecto, legibilidad, comentarios, refactor incremental.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h3>Experiencia</h3>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="time">2025</div>
+            <div class="content">
+              <h4>Proyecto académico — Plataforma Lean Task Manager</h4>
+              <p class="muted">Backoffice / Prototipo Kanban · HTML, CSS/SCSS, JavaScript, Chart.js, LocalStorage</p>
+              <ul>
+                <li>Diseñé un tablero Kanban con arrastrar/soltar y persistencia de tareas por estado.</li>
+                <li>Implementé asignación de tareas por usuario y panel de reportes con métricas.</li>
+                <li>Definí estilos accesibles y responsivos con diseño claro y acento morado.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section alt">
+      <div class="container">
+        <h3>Educación</h3>
+        <div class="edu">
+          <div class="edu-item">
+            <h4>Técnica Profesional en Programación de Aplicaciones de Software</h4>
+            <p class="muted">Compensar · Bogotá, Colombia</p>
+          </div>
+          <div class="edu-item">
+            <h4>Ingeniería de Software (en curso)</h4>
+            <p class="muted">Compensar · Bogotá, Colombia</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h3>Proyectos</h3>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-badge">Front-End</div>
+            <h4>Movie&nbsp;Locator</h4>
+            <p class="muted">Sitio de reseñas de películas con listado, filtros, búsqueda y detalle.</p>
+            <ul class="stack">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+            <div class="links">
+              <a class="btn small" href="#" aria-disabled="true" title="Demo no publicada">Demo</a>
+              <a class="btn small ghost" href="https://github.com/Lil06" target="_blank" rel="noopener">Código</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-badge">Front-End</div>
+            <h4>Lean Task Manager</h4>
+            <p class="muted">Tablero Kanban con drag &amp; drop, asignación por usuario y reportes (Chart.js).</p>
+            <ul class="stack">
+              <li>HTML</li><li>SCSS</li><li>JavaScript</li><li>Chart.js</li>
+            </ul>
+            <div class="links">
+              <a class="btn small" href="#" aria-disabled="true">Demo</a>
+              <a class="btn small ghost" href="https://github.com/Lil06" target="_blank" rel="noopener">Código</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h3>Contacto</h3>
+        <div class="contact">
+          <div class="contact-item">
+            <span>📧</span>
+            <a href="mailto:jllclorena27@gmail.com">jllclorena27@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span>📱</span>
+            <a href="tel:+5731444216457">+57 314 442 16457</a>
+          </div>
+          <div class="contact-item">
+            <span>💻</span>
+            <a href="https://github.com/Lil06" target="_blank" rel="noopener">github.com/Lil06</a>
+          </div>
+          <div class="contact-item">
+            <span>🔗</span>
+            <span class="muted">LinkedIn (pendiente)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Jennifer Lorena Linares Castro — Bogotá, Colombia.</p>
+      <a class="back-to-top" href="#top" aria-label="Volver arriba">↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
